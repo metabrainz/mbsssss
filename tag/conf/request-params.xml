@@ -1,6 +1,7 @@
 <lst name="defaults">
   <str name="echoParams">explicit</str>
   <str name="fl">score,_store</str>
+  <!-- The internal field id is intentionally not included. -->
   <str name="qf">tag ngram</str>
   <str name="pf">tag</str>
   <!-- Fields that can be explicitly searched with the edismax parser;

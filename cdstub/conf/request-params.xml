@@ -1,7 +1,8 @@
 <lst name="defaults">
   <str name="echoParams">explicit</str>
   <str name="fl">score,_store</str>
-  <str name="qf">artist barcode comment id ngram title</str>
+  <!-- The internal field id is intentionally not included. -->
+  <str name="qf">artist barcode comment ngram title</str>
   <str name="pf">artist comment title</str>
   <!-- Fields that can be explicitly searched with the edismax parser;
        the internal field id is excluded. -->
