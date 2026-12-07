@@ -139,6 +139,19 @@ Copyright (c) 2014, 2015 Wieland Hoffmann, Jeff Weeks
       <filter class="solr.LowerCaseFilterFactory" />
     </analyzer>
   </fieldType>
+  <!-- lowercases the entire field value, keeping it as a single token,
+      and normalized like the type "text": diacritics ignored...  -->
+  <fieldType name="lowercase_folded" class="solr.TextField">
+    <analyzer>
+      <charFilter class="solr.MappingCharFilterFactory" mapping="common/mapping-MBCharEquivToChar.txt" />
+      <tokenizer class="solr.KeywordTokenizerFactory" />
+      <filter class="solr.LowerCaseFilterFactory" />
+      <filter class="org.apache.lucene.analysis.icu.ICUTransformFilterFactory"
+      id="[ー[:Script=Katakana:]]Katakana-Hiragana" />
+      <filter class="org.apache.lucene.analysis.icu.ICUTransformFilterFactory" id="Traditional-Simplified" />
+      <filter class="org.apache.lucene.analysis.icu.ICUFoldingFilterFactory" />
+    </analyzer>
+  </fieldType>
   <fieldType name="ngram" class="solr.TextField" positionIncrementGap="100">
     <analyzer type="query">
       <charFilter class="solr.MappingCharFilterFactory" mapping="common/mapping-MBCharEquivToChar.txt" />
