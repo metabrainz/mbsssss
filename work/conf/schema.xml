@@ -24,7 +24,7 @@
   <field name="work" type="title" indexed="true" stored="false" required="true" />
   <field name="workaccent" type="title_keep_accents" indexed="true" stored="false" required="true" />
   <field name="_store" type="storefield" indexed="false" stored="true" />
-  <field name="_version_" type="long" indexed="true" stored="true" />
+  <field name="_version_" type="long" indexed="false" stored="false" docValues="true" />
   <copyField source="work" dest="workaccent" />
   <copyField source="mbid" dest="wid" />
   <copyField source="alias" dest="ngram" />

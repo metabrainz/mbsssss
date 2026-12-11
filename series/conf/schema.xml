@@ -17,7 +17,7 @@
   <field name="tag" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="type" type="lowercase" indexed="true" stored="false" omitNorms="true" />
   <field name="_store" type="storefield" indexed="false" stored="true" />
-  <field name="_version_" type="long" indexed="true" stored="true" />
+  <field name="_version_" type="long" indexed="false" stored="false" docValues="true" />
   <copyField source="mbid" dest="sid" />
   <copyField source="alias" dest="ngram" />
   <copyField source="series" dest="ngram" />

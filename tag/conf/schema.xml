@@ -17,7 +17,7 @@
   <field name="tagwholeaccent" type="lowercase" indexed="true" stored="false" omitNorms="true" />
   <field name="ngram" type="ngram" indexed="true" stored="false" multiValued="true" />
   <field name="_store" type="storefield" indexed="false" stored="true" />
-  <field name="_version_" type="long" indexed="true" stored="true" />
+  <field name="_version_" type="long" indexed="false" stored="false" docValues="true" />
   <copyField source="tag" dest="ngram" />
   <copyField source="tag" dest="tagwhole" />
   <copyField source="tag" dest="tagwholeaccent" />
