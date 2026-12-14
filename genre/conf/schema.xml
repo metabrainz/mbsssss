@@ -6,7 +6,7 @@
     cores, and since all avaliable field types are linked to each core (for simplicity) we need to
     enable per-field similarity in all cores -->
   <similarity class="solr.SchemaSimilarityFactory" />
-  <field name="gid" type="mbid" indexed="true" stored="false" />
+  <field name="geid" type="mbid" indexed="true" stored="false" />
   <field name="alias" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="genre" type="text" indexed="true" stored="false" required="true" />
   <field name="genreaccent" type="keep_accents" indexed="true" stored="false" required="true" />
@@ -25,7 +25,7 @@
   <!-- If you remove this field, you must _also_ disable the update log in solrconfig.xml
      or Solr won't start. _version_ and update log are required for SolrCloud. -->
   <field name="_version_" type="long" indexed="true" stored="true" />
-  <copyField source="mbid" dest="gid" />
+  <copyField source="mbid" dest="geid" />
   <copyField source="genre" dest="genreaccent" />
   <copyField source="genre" dest="ngram" />
   <copyField source="sortname" dest="ngram" />
