@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<schema name="label" version="1.5" xmlns:xi="http://www.w3.org/2001/XInclude">
+<schema name="label" version="1.7" xmlns:xi="http://www.w3.org/2001/XInclude">
   <!-- link to fieldType definitions for all cores-->
   <xi:include href="common/fieldtypes.xml" />
   <!-- To use the custom similarities (ReleaseSimilarity and AliasSimilarity) found in several
@@ -22,7 +22,7 @@
   <!-- mbid needs to be indexed because it's the unique key -->
   <field name="mbid" type="mbid" indexed="true" stored="true" required="true" />
   <field name="ngram" type="ngram" indexed="true" stored="false" multiValued="true" />
-  <field name="release_count" type="int" indexed="true" stored="false" />
+  <field name="release_count" type="int" indexed="true" stored="false" docValues="true" />
   <field name="sortname" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="type" type="lowercase" indexed="true" stored="false" omitNorms="true" />
   <field name="tag" type="text_mult" indexed="true" stored="false" multiValued="true" />
@@ -30,7 +30,7 @@
   <field name="_store" type="storefield" indexed="false" stored="true" />
   <!-- If you remove this field, you must _also_ disable the update log in solrconfig.xml
      or Solr won't start. _version_ and update log are required for SolrCloud. -->
-  <field name="_version_" type="long" indexed="true" stored="true" />
+  <field name="_version_" type="long" indexed="false" stored="false" docValues="true" />
   <copyField source="label" dest="labelaccent" />
   <copyField source="mbid" dest="laid" />
   <copyField source="label" dest="ngram" />

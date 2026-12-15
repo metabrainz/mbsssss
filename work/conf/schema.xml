@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<schema name="work" version="1.5" xmlns:xi="http://www.w3.org/2001/XInclude">
+<schema name="work" version="1.7" xmlns:xi="http://www.w3.org/2001/XInclude">
   <!-- link to fieldType definitions for all cores-->
   <xi:include href="common/fieldtypes.xml" />
   <!-- To use the custom similarities (ReleaseSimilarity and AliasSimilarity) found in several
@@ -16,7 +16,7 @@
   <field name="mbid" type="mbid" indexed="true" stored="true" required="true" />
   <field name="ngram" type="ngram" indexed="true" stored="false" multiValued="true" />
   <field name="recording" type="text_mult" indexed="true" stored="false" multiValued="true" />
-  <field name="recording_count" type="int" indexed="true" stored="false" />
+  <field name="recording_count" type="int" indexed="true" stored="false" docValues="true" />
   <field name="rid" type="mbid" indexed="true" stored="false" multiValued="true" />
   <field name="tag" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="type" type="lowercase" indexed="true" stored="false" omitNorms="true" />
@@ -24,7 +24,7 @@
   <field name="work" type="title" indexed="true" stored="false" required="true" />
   <field name="workaccent" type="title_keep_accents" indexed="true" stored="false" required="true" />
   <field name="_store" type="storefield" indexed="false" stored="true" />
-  <field name="_version_" type="long" indexed="true" stored="true" />
+  <field name="_version_" type="long" indexed="false" stored="false" docValues="true" />
   <copyField source="work" dest="workaccent" />
   <copyField source="mbid" dest="wid" />
   <copyField source="alias" dest="ngram" />

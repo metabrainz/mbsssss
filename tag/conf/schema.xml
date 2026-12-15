@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<schema name="tag" version="1.5" xmlns:xi="http://www.w3.org/2001/XInclude">
+<schema name="tag" version="1.7" xmlns:xi="http://www.w3.org/2001/XInclude">
   <!-- link to fieldType definitions for all cores-->
   <xi:include href="common/fieldtypes.xml" />
   <!-- To use the custom similarities (ReleaseSimilarity and AliasSimilarity) found in several
@@ -17,7 +17,7 @@
   <field name="tagwholeaccent" type="lowercase" indexed="true" stored="false" omitNorms="true" />
   <field name="ngram" type="ngram" indexed="true" stored="false" multiValued="true" />
   <field name="_store" type="storefield" indexed="false" stored="true" />
-  <field name="_version_" type="long" indexed="true" stored="true" />
+  <field name="_version_" type="long" indexed="false" stored="false" docValues="true" />
   <copyField source="tag" dest="ngram" />
   <copyField source="tag" dest="tagwhole" />
   <copyField source="tag" dest="tagwholeaccent" />
