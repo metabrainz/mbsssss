@@ -1,4 +1,7 @@
 <query>
+  <!-- https://solr.apache.org/guide/solr/latest/deployment-guide/configuring-logging.html#logging-slow-queries -->
+  <slowQueryThresholdMillis>${slowQueryThresholdMillis:-1}</slowQueryThresholdMillis>
+
   <!-- https://solr.apache.org/guide/solr/latest/configuration-guide/caches-warming.html#caches -->
   <queryResultCache
     class="${mb.queryResultCache.class:solr.CaffeineCache}"
