@@ -1,7 +1,8 @@
 <requestHandler name="/basic" class="solr.SearchHandler">
   <lst name="invariants">
     <str name="defType">dismax</str>
-    <str name="timeAllowed">3000</str>
+    <str name="timeAllowed">${timeAllowed:3000}</str>
+    <str name="cpuAllowed">${cpuAllowed:-1}</str>
     <str name="pf"></str>
   </lst>
 </requestHandler>
