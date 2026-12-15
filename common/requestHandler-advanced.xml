@@ -2,5 +2,6 @@
   <lst name="invariants">
     <str name="defType">edismax</str>
     <str name="timeAllowed">${timeAllowed:3000}</str>
+    <str name="cpuAllowed">${cpuAllowed:-1}</str>
   </lst>
 </requestHandler>
