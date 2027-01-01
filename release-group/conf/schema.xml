@@ -9,6 +9,7 @@
   <field name="alias" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="arid" type="mbid" indexed="true" stored="false" multiValued="true" />
   <field name="artist" type="text_mult" indexed="true" stored="false" />
+  <field name="artistarea" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="artistname" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="comment" type="text" indexed="true" stored="false" />
   <field name="creditname" type="text_mult" indexed="true" stored="false" multiValued="true" />

@@ -9,6 +9,7 @@
   <field name="alias" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="arid" type="mbid" indexed="true" stored="false" multiValued="true" />
   <field name="artist" type="text_mult" indexed="true" stored="false" multiValued="true" required="true" />
+  <field name="artistarea" type="text_mult" indexed="true" stored="false" multiValued="true" />
   <field name="artistname" type="text_mult" indexed="true" stored="false" multiValued="true" required="true" />
   <field name="asin" type="lowercase" indexed="true" stored="false" multiValued="true" />
   <field name="barcode" type="strip_spaces_and_leading_zeroes" indexed="true" stored="false" />
